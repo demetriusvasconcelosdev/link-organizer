@@ -1,0 +1,404 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Organização de links",
+    "description": "Cadastre a conta, obtenha o token e salve o link com título e categoria. Consulte o item, edite-o e remova-o."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/register": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Criar conta",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                },
+                "example": []
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  }
+                }
+              },
+              "example": {
+                "email": "ana@example.org",
+                "password": "<use-um-valor-local>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Iniciar sessão",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "token": "<token>"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  }
+                }
+              },
+              "example": {
+                "email": "ana@example.org",
+                "password": "<use-um-valor-local>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/links": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Criar registro",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 1
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "security": [
+          {
+            "acesso": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "title": "Site",
+                "url": "https://example.org",
+                "category": "Estudos"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Listar registros",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "category": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "title": "Site",
+                    "url": "https://example.org",
+                    "category": "Estudos"
+                  }
+                ]
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      }
+    },
+    "/links/{id}": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 1,
+                  "title": "Site",
+                  "url": "https://example.org",
+                  "category": "Estudos"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Atualizar dados",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 1
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "acesso": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "title": "Site",
+                "url": "https://example.org",
+                "category": "Estudos"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Remover registro",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                },
+                "example": []
+              }
+            }
+          },
+          "401": {
+            "description": "Acesso negado"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "acesso": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "acesso": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
